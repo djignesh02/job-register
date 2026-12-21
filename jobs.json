@@ -320,5 +320,77 @@
 "elig": "Confirm qualification and college type in notice",
 "last": "2026-12-22",
 "url": "https://www.freejobalert.com/articles/mandre-college-assistant-professor-in-commerce-recruitment-2026-3090551"
+},
+{
+"id": "gsv-ap",
+"post": "Associate Professor",
+"sub": "Electrical Engineering",
+"org": "Gati Shakti Vishwavidyalaya, Vadodara (central university)",
+"elig": "Advt 2026/328; check category and specialisation",
+"last": "2026-12-31",
+"url": "https://gsvrec.samarth.edu.in/",
+"sector": "Government",
+"type": "Government",
+"region": "Gujarat"
+},
+{
+"id": "gsv-pr",
+"post": "Professor",
+"sub": "Electrical Engineering",
+"org": "Gati Shakti Vishwavidyalaya, Vadodara (central university)",
+"elig": "Advt 2026/328; check category and specialisation",
+"last": "2026-12-31",
+"url": "https://gsvrec.samarth.edu.in/",
+"sector": "Government",
+"type": "Government",
+"region": "Gujarat"
+},
+{
+"id": "bknmu13",
+"post": "Teaching (various)",
+"sub": "Various subjects",
+"org": "Bhakta Kavi Narsinh Mehta University, Junagadh (Advt 13/2026)",
+"elig": "Associate and Assistant Professor; hard copy by 4 January 2027",
+"last": "2026-12-29",
+"url": "https://bknmu.edu.in/",
+"sector": "Government",
+"type": "Government",
+"region": "Gujarat"
+},
+{
+"id": "bknmu12",
+"post": "Assistant Professor",
+"sub": "Various subjects",
+"org": "Bhakta Kavi Narsinh Mehta University, Junagadh (Advt 12/2026)",
+"elig": "Regular posts; hard copy by 4 January 2027",
+"last": "2026-12-29",
+"url": "https://www.bknmu.edu.in/uploads/assest/advt-122026teachingposts12082026042035182.pdf",
+"sector": "Government",
+"type": "Government",
+"region": "Gujarat"
+},
+{
+"id": "gu-dbfs",
+"post": "Teaching (various)",
+"sub": "Various subjects",
+"org": "Gujarat University, Biochemistry and Forensic Science (contract)",
+"elig": "Cyber security M.Sc./M.Tech. or Ph.D.; interview 23 December",
+"last": "2026-12-21",
+"url": "https://beta.gujaratuniversity.ac.in/data/pdfs/Recruitment/Adobe%20Scan%20Dec%2019,%202026.pdf",
+"sector": "Government",
+"type": "Government",
+"region": "Gujarat"
+},
+{
+"id": "vnsgu-vf",
+"post": "Teaching (various)",
+"sub": "Various subjects",
+"org": "VNSGU Surat (visiting faculty 2026-27)",
+"elig": "Subject-wise, see employment notice",
+"last": "2027-07-01",
+"url": "https://vnsgu.ac.in/leftmenucontent/4KUKakkly7kNs2GB1sw2ZA",
+"sector": "Government",
+"type": "Government",
+"region": "Gujarat"
 }
 ]

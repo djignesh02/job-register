@@ -17,7 +17,9 @@ def load(f,d):
     except FileNotFoundError: return d
 seen=load("seen.json",{}); old=load("status.json",{"new":[]}); new=[]; failed=[]
 today=datetime.date.today().isoformat()
-for name,url in load("sites.json",[]):
+sites=dict(load("sites.json",[]))
+sites.update({u["name"]:u["url"] for u in load("universities.json",[])})
+for name,url in sites.items():
     try:
         r=urllib.request.urlopen(urllib.request.Request(url,headers={"User-Agent":"Mozilla/5.0"}),timeout=25)
         p=Links(); p.feed(r.read().decode("utf-8","ignore"))

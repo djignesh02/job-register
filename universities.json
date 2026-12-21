@@ -1,0 +1,320 @@
+[
+{
+"name": "Central University of Gujarat",
+"kind": "Central",
+"url": "https://cug.ac.in",
+"careers": false
+},
+{
+"name": "Gati Shakti Vishwavidyalaya",
+"kind": "Central",
+"url": "https://gsvrec.samarth.edu.in/",
+"careers": true
+},
+{
+"name": "Gujarat University",
+"kind": "State",
+"url": "https://gujaratuniversity.ac.in",
+"careers": false
+},
+{
+"name": "Gujarat Technological University",
+"kind": "State",
+"url": "https://www.gtu.ac.in/recruitment",
+"careers": true
+},
+{
+"name": "MS University of Baroda",
+"kind": "State",
+"url": "https://msubaroda.ac.in/Recruitment",
+"careers": true
+},
+{
+"name": "Sardar Patel University",
+"kind": "State",
+"url": "https://www.spuvvn.edu/recruitment-spu",
+"careers": true
+},
+{
+"name": "Veer Narmad South Gujarat University",
+"kind": "State",
+"url": "https://vnsgu.ac.in/leftmenucontent/4KUKakkly7kNs2GB1sw2ZA",
+"careers": true
+},
+{
+"name": "Saurashtra University",
+"kind": "State",
+"url": "https://saurashtrauniversity.edu",
+"careers": false
+},
+{
+"name": "Hemchandracharya North Gujarat University",
+"kind": "State",
+"url": "https://ngu.ac.in",
+"careers": false
+},
+{
+"name": "Bhakta Kavi Narsinh Mehta University",
+"kind": "State",
+"url": "https://bknmu.edu.in",
+"careers": false
+},
+{
+"name": "MK Bhavnagar University",
+"kind": "State",
+"url": "https://mkbhavuni.edu.in",
+"careers": false
+},
+{
+"name": "Dr. Babasaheb Ambedkar Open University",
+"kind": "State",
+"url": "https://baou.edu.in",
+"careers": false
+},
+{
+"name": "Gujarat Ayurved University",
+"kind": "State",
+"url": "https://ayurveduniversity.edu.in",
+"careers": false
+},
+{
+"name": "Gujarat National Law University",
+"kind": "State",
+"url": "https://gnlu.ac.in",
+"careers": false
+},
+{
+"name": "Gujarat Biotechnology University",
+"kind": "State",
+"url": "https://gbu.gujarat.gov.in/Announcements.php",
+"careers": true
+},
+{
+"name": "Gujarat Vidyapith",
+"kind": "Deemed",
+"url": "https://gujaratvidyapith.org",
+"careers": false
+},
+{
+"name": "Sumandeep Vidyapeeth",
+"kind": "Deemed",
+"url": "https://sumandeepvidyapeethdu.edu.in",
+"careers": false
+},
+{
+"name": "IIT Gandhinagar",
+"kind": "National institute",
+"url": "https://iitgn.ac.in",
+"careers": false
+},
+{
+"name": "SVNIT Surat",
+"kind": "National institute",
+"url": "https://svnit.ac.in",
+"careers": false
+},
+{
+"name": "IIM Ahmedabad",
+"kind": "National institute",
+"url": "https://iima.ac.in",
+"careers": false
+},
+{
+"name": "National Forensic Sciences University",
+"kind": "National institute",
+"url": "https://nfsu.ac.in",
+"careers": false
+},
+{
+"name": "Rashtriya Raksha University",
+"kind": "National institute",
+"url": "https://rru.ac.in",
+"careers": false
+},
+{
+"name": "NID Ahmedabad",
+"kind": "National institute",
+"url": "https://nid.edu",
+"careers": false
+},
+{
+"name": "IIIT Vadodara",
+"kind": "National institute",
+"url": "https://iiitvadodara.ac.in",
+"careers": false
+},
+{
+"name": "IIIT Surat",
+"kind": "National institute",
+"url": "https://iiitsurat.ac.in",
+"careers": false
+},
+{
+"name": "Adani University",
+"kind": "Private",
+"url": "https://adaniuni.ac.in",
+"careers": false
+},
+{
+"name": "Ahmedabad University",
+"kind": "Private",
+"url": "https://ahduni.edu.in",
+"careers": false
+},
+{
+"name": "CHARUSAT",
+"kind": "Private",
+"url": "https://charusat.ac.in",
+"careers": false
+},
+{
+"name": "C. U. Shah University",
+"kind": "Private",
+"url": "https://cushahuniversity.ac.in",
+"careers": false
+},
+{
+"name": "Dharmsinh Desai University",
+"kind": "Private",
+"url": "https://ddu.ac.in",
+"careers": false
+},
+{
+"name": "Ganpat University",
+"kind": "Private",
+"url": "https://www.ganpatuniversity.ac.in/about/recruitment",
+"careers": true
+},
+{
+"name": "GSFC University",
+"kind": "Private",
+"url": "https://gsfcuniversity.ac.in",
+"careers": false
+},
+{
+"name": "Gujarat Maritime University",
+"kind": "Private",
+"url": "https://gmu.edu.in",
+"careers": false
+},
+{
+"name": "Indrashil University",
+"kind": "Private",
+"url": "https://indrashiluniversity.edu.in",
+"careers": false
+},
+{
+"name": "Indus University",
+"kind": "Private",
+"url": "https://indusuni.ac.in",
+"careers": false
+},
+{
+"name": "ITM Vocational University",
+"kind": "Private",
+"url": "https://itmbu.ac.in",
+"careers": false
+},
+{
+"name": "Kadi Sarva Vishwavidyalaya",
+"kind": "Private",
+"url": "https://ksv.ac.in",
+"careers": false
+},
+{
+"name": "Karnavati University",
+"kind": "Private",
+"url": "https://karnavatiuniversity.edu.in",
+"careers": false
+},
+{
+"name": "Marwadi University",
+"kind": "Private",
+"url": "https://marwadiuniversity.ac.in",
+"careers": false
+},
+{
+"name": "Navrachana University",
+"kind": "Private",
+"url": "https://nuv.ac.in",
+"careers": false
+},
+{
+"name": "Nirma University",
+"kind": "Private",
+"url": "https://nirmauni.ac.in",
+"careers": false
+},
+{
+"name": "Parul University",
+"kind": "Private",
+"url": "https://paruluniversity.ac.in",
+"careers": false
+},
+{
+"name": "PDEU",
+"kind": "Private",
+"url": "https://pdpu.ac.in",
+"careers": false
+},
+{
+"name": "P P Savani University",
+"kind": "Private",
+"url": "https://ppsuni.ac.in",
+"careers": false
+},
+{
+"name": "Rai University",
+"kind": "Private",
+"url": "https://raiuniversity.edu",
+"careers": false
+},
+{
+"name": "RK University",
+"kind": "Private",
+"url": "https://rku.ac.in",
+"careers": false
+},
+{
+"name": "Sabarmati University",
+"kind": "Private",
+"url": "https://sabarmatiuniversity.edu.in",
+"careers": false
+},
+{
+"name": "Silver Oak University",
+"kind": "Private",
+"url": "https://silveroakuni.ac.in",
+"careers": false
+},
+{
+"name": "Swarnim Startup and Innovation University",
+"kind": "Private",
+"url": "https://swarnim.edu.in",
+"careers": false
+},
+{
+"name": "TeamLease Skills University",
+"kind": "Private",
+"url": "https://teamleaseuniversity.ac.in",
+"careers": false
+},
+{
+"name": "Uka Tarsadia University",
+"kind": "Private",
+"url": "https://utu.ac.in",
+"careers": false
+},
+{
+"name": "AURO University",
+"kind": "Private",
+"url": "https://aurouniversity.edu.in",
+"careers": false
+},
+{
+"name": "DA-IICT",
+"kind": "Private",
+"url": "https://daiict.ac.in",
+"careers": false
+}
+]
