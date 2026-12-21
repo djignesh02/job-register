@@ -10,10 +10,10 @@ table{width:100%;border-collapse:collapse;background:var(--p)}td,th{border-botto
 </style></head><body><main>
 <h1>Gujarat faculty job register</h1>
 <p id="sum"></p>
-<div class="bar"><input id="q" placeholder="Search"><select id="fp"></select><select id="fs"></select><select id="fa"><option value="">All statuses</option><option>Not applied</option><option>Applied</option></select></div>
+<div class="bar"><input id="q" placeholder="Search"><select id="fp"></select><select id="fs"></select><select id="fx"><option value="">Government and private</option><option>Government</option><option>Private</option></select><select id="fa"><option value="">All statuses</option><option>Not applied</option><option>Applied</option></select></div>
 <div class="x"><table><thead><tr><th>Post and institute</th><th>Eligibility</th><th>Last date</th><th>Applied</th><th>Result</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
 <h2>Add an opening</h2>
-<form id="f"><select name="post" id="ap"></select><select name="sub" id="as"></select><input name="org" placeholder="Institute" required><input name="elig" placeholder="Eligibility" required><label>Last date <input type="date" name="last"></label><input type="url" name="url" placeholder="Notice link"><button>Add opening</button></form>
+<form id="f"><select name="sector"><option>Government</option><option>Private</option></select><select name="post" id="ap"></select><select name="sub" id="as"></select><input name="org" placeholder="Institute" required><input name="elig" placeholder="Eligibility" required><label>Last date <input type="date" name="last"></label><input type="url" name="url" placeholder="Notice link"><button>Add opening</button></form>
 <div class="bar"><button id="ex">Download backup</button><label>Restore backup <input type="file" id="im" accept=".json"></label></div>
 <h2>New notices found by the daily check</h2><ul id="new"><li>No check has run yet.</li></ul>
 <h2>Recruitment and university websites</h2><ul id="sites"></ul>
@@ -32,11 +32,11 @@ const all=[...base,...my.added].map(j=>({...j,t:my.track[j.id]||{},d:j.last?Math
 all.sort((a,b)=>(a.d==null||a.d<0?1e6:a.d)-(b.d==null||b.d<0?1e6:b.d));
 $('sum').textContent=`${all.filter(j=>j.d>=0&&j.d!=null).length} open, ${all.filter(j=>j.t.a).length} applied, ${all.filter(j=>j.t.a&&(!j.t.r||j.t.r==='Awaited')).length} awaiting result`;
 const q=$('q').value.toLowerCase(),fa=$('fa').value;
-$('rows').innerHTML=all.filter(j=>(!$('fp').value||j.post===$('fp').value)&&(!$('fs').value||j.sub===$('fs').value)&&(!fa||(fa==='Applied')===!!j.t.a)&&(j.org+j.elig).toLowerCase().includes(q)).map(j=>`<tr data-id="${esc(j.id)}"><td><b>${esc(j.post)}</b>, ${esc(j.sub)}<br>${esc(j.org)}${safe(j.url)?` (<a href="${safe(j.url)}" target="_blank" rel="noopener">notice</a>)`:''}</td><td>${esc(j.elig)}</td><td class="${j.d>=0&&j.d<=7&&j.d!=null?'u':''}">${esc(j.last||'Not stated')}<br>${j.d==null?'':j.d<0?'Closed':j.d+' days left'}</td><td><input type="checkbox" data-k="a" aria-label="Applied" ${j.t.a?'checked':''}></td><td><select data-k="r" aria-label="Result" ${j.t.a?'':'disabled'}>${opts(R,j.t.r)}</select></td><td>${String(j.id)[0]==='u'?'<button data-del>Delete</button>':''}</td></tr>`).join('')||'<tr><td colspan="6">No openings match. Clear the filters or add one below.</td></tr>';
+$('rows').innerHTML=all.filter(j=>(!$('fp').value||j.post===$('fp').value)&&(!$('fs').value||j.sub===$('fs').value)&&(!$('fx').value||j.sector===$('fx').value)&&(!fa||(fa==='Applied')===!!j.t.a)&&(j.org+j.elig).toLowerCase().includes(q)).map(j=>`<tr data-id="${esc(j.id)}"><td><b>${esc(j.post)}</b>, ${esc(j.sub)}<br>${esc(j.org)}, ${esc(j.sector||'Sector not set')}${safe(j.url)?` (<a href="${safe(j.url)}" target="_blank" rel="noopener">notice</a>)`:''}</td><td>${esc(j.elig)}</td><td class="${j.d>=0&&j.d<=7&&j.d!=null?'u':''}">${esc(j.last||(j.rolling?'No fixed date':'Not stated'))}<br>${j.d==null?'':j.d<0?'Closed':j.d+' days left'}</td><td><input type="checkbox" data-k="a" aria-label="Applied" ${j.t.a?'checked':''}></td><td><select data-k="r" aria-label="Result" ${j.t.a?'':'disabled'}>${opts(R,j.t.r)}</select></td><td>${String(j.id)[0]==='u'?'<button data-del>Delete</button>':''}</td></tr>`).join('')||'<tr><td colspan="6">No openings match. Clear the filters or add one below.</td></tr>';
 }
 $('rows').onchange=e=>{const id=e.target.closest('tr').dataset.id,k=e.target.dataset.k;(my.track[id]??={})[k]=k==='a'?e.target.checked:e.target.value;save();draw()};
 $('rows').onclick=e=>{if('del'in e.target.dataset){const id=e.target.closest('tr').dataset.id;my.added=my.added.filter(j=>j.id!==id);delete my.track[id];save();draw()}};
-['q','fp','fs','fa'].forEach(i=>$(i).oninput=draw);
+['q','fp','fs','fx','fa'].forEach(i=>$(i).oninput=draw);
 $('f').onsubmit=e=>{e.preventDefault();my.added.push({id:'u'+Date.now(),...Object.fromEntries(new FormData(e.target))});save();e.target.reset();draw()};
 $('ex').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(my)]));a.download='job-backup.json';a.click()};
 $('im').onchange=async e=>{try{const d=JSON.parse(await e.target.files[0].text());if(!Array.isArray(d.added)||!d.track)throw 0;my=d;save();draw()}catch(x){alert('That file is not a job backup.')}};

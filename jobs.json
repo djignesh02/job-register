@@ -1,2 +1,99 @@
-[{"id":"b1","post":"Assistant Professor","sub":"Commerce","org":"Gujarat Vidyapith (contract, walk-in)","elig":"Check notice for qualification","last":"2026-11-17","url":"https://www.facultyplus.com/assistant-professor-contract-jobs-gujarat-vidyapith-ahmedabad/"},
-{"id":"b2","post":"Assistant Professor","sub":"Commerce","org":"Gujarat University CDOE (contract)","elig":"Master's with 55% plus NET or Ph.D.","last":"2026-08-13","url":"https://www.facultyplus.com/faculty-recruitment-at-gujarat-university-ahmedabad/"}]
+[
+{
+"id": "b1",
+"post": "Assistant Professor",
+"sub": "Commerce",
+"org": "Gujarat Vidyapith (contract, walk-in)",
+"elig": "Check notice for qualification",
+"last": "2026-11-17",
+"url": "https://www.facultyplus.com/assistant-professor-contract-jobs-gujarat-vidyapith-ahmedabad/",
+"sector": "Government"
+},
+{
+"id": "b2",
+"post": "Assistant Professor",
+"sub": "Commerce",
+"org": "Gujarat University CDOE (contract)",
+"elig": "Master's with 55% plus NET or Ph.D.",
+"last": "2026-08-13",
+"url": "https://www.facultyplus.com/faculty-recruitment-at-gujarat-university-ahmedabad/",
+"sector": "Government"
+},
+{
+"id": "r1",
+"post": "Teacher (Std 11–12)",
+"sub": "Commerce",
+"org": "Kendriya Vidyalaya contract panels (watch for walk-ins)",
+"sector": "Government",
+"elig": "M.Com and B.Ed.; confirm in each school's notice",
+"last": "",
+"rolling": true,
+"url": "https://www.marugujarat.in/2026/09/pm-shri-kendriya-vidyalaya-ahmedabad-walk-in-interview-2026-27/"
+},
+{
+"id": "r2",
+"post": "Teacher (Std 11–12)",
+"sub": "Commerce",
+"org": "Private schools: Indeed PGT Commerce search, Gandhinagar",
+"sector": "Private",
+"elig": "Usually M.Com and B.Ed.; varies by school",
+"last": "",
+"rolling": true,
+"url": "https://in.indeed.com/q-pgt-commerce,-teacher-l-gandhinagar,-gujarat-jobs.html"
+},
+{
+"id": "r3",
+"post": "Teacher (Std 11–12)",
+"sub": "Commerce",
+"org": "Private schools: SchoolJob Gujarat listings (check dates)",
+"sector": "Private",
+"elig": "Varies by school",
+"last": "",
+"rolling": true,
+"url": "https://www.schooljob.info/find.php?id=GUJARAT"
+},
+{
+"id": "g0",
+"post": "Assistant Professor",
+"sub": "Electrical Engineering",
+"org": "Ganpat University careers page",
+"sector": "Private",
+"elig": "As per AICTE/UGC norms; check the current opening",
+"last": "",
+"rolling": true,
+"url": "https://www.ganpatuniversity.ac.in/about/recruitment"
+},
+{
+"id": "g1",
+"post": "Associate Professor",
+"sub": "Electrical Engineering",
+"org": "Ganpat University careers page",
+"sector": "Private",
+"elig": "As per AICTE/UGC norms; check the current opening",
+"last": "",
+"rolling": true,
+"url": "https://www.ganpatuniversity.ac.in/about/recruitment"
+},
+{
+"id": "g2",
+"post": "Professor",
+"sub": "Electrical Engineering",
+"org": "Ganpat University careers page",
+"sector": "Private",
+"elig": "As per AICTE/UGC norms; check the current opening",
+"last": "",
+"rolling": true,
+"url": "https://www.ganpatuniversity.ac.in/about/recruitment"
+},
+{
+"id": "r4",
+"post": "Assistant Professor",
+"sub": "Electrical Engineering",
+"org": "Private institutes: Indeed search (all India, may include old ads)",
+"sector": "Private",
+"elig": "M.Tech or Ph.D.; varies by institute",
+"last": "",
+"rolling": true,
+"url": "https://in.indeed.com/q-assistant-professor-electrical-jobs.html"
+}
+]
