@@ -1,4 +1,5 @@
-# Gujarat faculty job register
+# Adhyapak Setu
+Faculty and teaching jobs tracker, created by Dr. Jigneshkumar P. Desai.
 ## Turn on sign-in
 1. At console.firebase.google.com create a project, then add a Web app.
 2. Authentication > Sign-in method: enable Email/Password and Google.
