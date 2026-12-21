@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gujarat faculty job register</title>
+<style>
+:root{--bg:#f3f6f8;--p:#fff;--t:#14232f;--a:#0b6e69;--l:#cbd6dd;--w:#b3341f;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#101a22;--p:#182630;--t:#e6eef2;--a:#55c2b8;--l:#2e4250;--w:#ff8d75;color-scheme:dark}}
+body{margin:0;background:var(--bg);color:var(--t);font:15px/1.5 system-ui,sans-serif}main{max-width:1100px;margin:auto;padding:16px}
+h1{font:700 30px Georgia,serif;border-bottom:4px double var(--a)}a{color:var(--a)}
+input,select,button{font:inherit;padding:6px;background:var(--p);color:var(--t);border:1px solid var(--l);border-radius:4px}
+.bar,form{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.x{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:var(--p)}td,th{border-bottom:1px solid var(--l);padding:8px;text-align:left;vertical-align:top}.u{color:var(--w);font-weight:700}
+</style></head><body><main>
+<h1>Gujarat faculty job register</h1>
+<p id="sum"></p>
+<div class="bar"><input id="q" placeholder="Search"><select id="fp"></select><select id="fs"></select><select id="fa"><option value="">All statuses</option><option>Not applied</option><option>Applied</option></select></div>
+<div class="x"><table><thead><tr><th>Post and institute</th><th>Eligibility</th><th>Last date</th><th>Applied</th><th>Result</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+<h2>Add an opening</h2>
+<form id="f"><select name="post" id="ap"></select><select name="sub" id="as"></select><input name="org" placeholder="Institute" required><input name="elig" placeholder="Eligibility" required><label>Last date <input type="date" name="last"></label><input type="url" name="url" placeholder="Notice link"><button>Add opening</button></form>
+<div class="bar"><button id="ex">Download backup</button><label>Restore backup <input type="file" id="im" accept=".json"></label></div>
+<h2>New notices found by the daily check</h2><ul id="new"><li>No check has run yet.</li></ul>
+<h2>Recruitment and university websites</h2><ul id="sites"></ul>
+</main><script>
+const P=['Assistant Professor','Associate Professor','Professor','Teacher (Std 11–12)'],S=['Electrical Engineering','Robotics','Commerce'],R=['Awaited','Shortlisted','Selected','Not selected'],$=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),safe=u=>/^https?:\/\//i.test(u||'')?esc(u):'';
+let my={added:[],track:{}},base=[];
+try{my=JSON.parse(localStorage.jobs)||my}catch(e){}
+const save=()=>{try{localStorage.jobs=JSON.stringify(my)}catch(e){}};
+const opts=(a,v)=>a.map(x=>`<option ${x===v?'selected':''}>${x}</option>`).join('');
+$('ap').innerHTML=opts(P);$('as').innerHTML=opts(S);
+$('fp').innerHTML='<option value="">All posts</option>'+opts(P);$('fs').innerHTML='<option value="">All subjects</option>'+opts(S);
+function draw(){
+const n=new Date();n.setHours(0,0,0,0);
+const all=[...base,...my.added].map(j=>({...j,t:my.track[j.id]||{},d:j.last?Math.round((new Date(j.last+'T00:00')-n)/864e5):null}));
+all.sort((a,b)=>(a.d==null||a.d<0?1e6:a.d)-(b.d==null||b.d<0?1e6:b.d));
+$('sum').textContent=`${all.filter(j=>j.d>=0&&j.d!=null).length} open, ${all.filter(j=>j.t.a).length} applied, ${all.filter(j=>j.t.a&&(!j.t.r||j.t.r==='Awaited')).length} awaiting result`;
+const q=$('q').value.toLowerCase(),fa=$('fa').value;
+$('rows').innerHTML=all.filter(j=>(!$('fp').value||j.post===$('fp').value)&&(!$('fs').value||j.sub===$('fs').value)&&(!fa||(fa==='Applied')===!!j.t.a)&&(j.org+j.elig).toLowerCase().includes(q)).map(j=>`<tr data-id="${esc(j.id)}"><td><b>${esc(j.post)}</b>, ${esc(j.sub)}<br>${esc(j.org)}${safe(j.url)?` (<a href="${safe(j.url)}" target="_blank" rel="noopener">notice</a>)`:''}</td><td>${esc(j.elig)}</td><td class="${j.d>=0&&j.d<=7&&j.d!=null?'u':''}">${esc(j.last||'Not stated')}<br>${j.d==null?'':j.d<0?'Closed':j.d+' days left'}</td><td><input type="checkbox" data-k="a" aria-label="Applied" ${j.t.a?'checked':''}></td><td><select data-k="r" aria-label="Result" ${j.t.a?'':'disabled'}>${opts(R,j.t.r)}</select></td><td>${String(j.id)[0]==='u'?'<button data-del>Delete</button>':''}</td></tr>`).join('')||'<tr><td colspan="6">No openings match. Clear the filters or add one below.</td></tr>';
+}
+$('rows').onchange=e=>{const id=e.target.closest('tr').dataset.id,k=e.target.dataset.k;(my.track[id]??={})[k]=k==='a'?e.target.checked:e.target.value;save();draw()};
+$('rows').onclick=e=>{if('del'in e.target.dataset){const id=e.target.closest('tr').dataset.id;my.added=my.added.filter(j=>j.id!==id);delete my.track[id];save();draw()}};
+['q','fp','fs','fa'].forEach(i=>$(i).oninput=draw);
+$('f').onsubmit=e=>{e.preventDefault();my.added.push({id:'u'+Date.now(),...Object.fromEntries(new FormData(e.target))});save();e.target.reset();draw()};
+$('ex').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(my)]));a.download='job-backup.json';a.click()};
+$('im').onchange=async e=>{try{const d=JSON.parse(await e.target.files[0].text());if(!Array.isArray(d.added)||!d.track)throw 0;my=d;save();draw()}catch(x){alert('That file is not a job backup.')}};
+const get=f=>fetch(f,{cache:'no-store'}).then(r=>r.json());
+get('jobs.json').then(d=>{base=d;draw()}).catch(draw);
+get('sites.json').then(d=>$('sites').innerHTML=d.map(s=>`<li><a href="${s[1]}" target="_blank" rel="noopener">${esc(s[0])}</a></li>`).join(''));
+get('status.json').then(d=>$('new').innerHTML=`<li>Last check: ${esc(d.checked)}. Unreachable: ${esc(d.failed.join(', ')||'none')}</li>`+d.new.map(x=>`<li>${esc(x.site)}: <a href="${safe(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a> (${esc(x.found)})</li>`).join('')).catch(()=>{});
+</script></body></html>

@@ -1,0 +1,16 @@
+name: Daily job check
+on:
+  schedule: [{cron: "30 1 * * *"}]
+  workflow_dispatch:
+permissions: {contents: write}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 check.py
+      - run: |
+          git config user.name job-bot
+          git config user.email job-bot@users.noreply.github.com
+          git add seen.json status.json
+          git diff --cached --quiet || (git commit -m "Daily check" && git push)
