@@ -7,7 +7,9 @@
 "elig": "Check notice for qualification",
 "last": "2026-11-17",
 "url": "https://www.facultyplus.com/assistant-professor-contract-jobs-gujarat-vidyapith-ahmedabad/",
-"sector": "Government"
+"sector": "Government",
+"region": "Gujarat",
+"type": "Government"
 },
 {
 "id": "b2",
@@ -17,7 +19,9 @@
 "elig": "Master's with 55% plus NET or Ph.D.",
 "last": "2026-08-13",
 "url": "https://www.facultyplus.com/faculty-recruitment-at-gujarat-university-ahmedabad/",
-"sector": "Government"
+"sector": "Government",
+"region": "Gujarat",
+"type": "Government"
 },
 {
 "id": "r1",
@@ -28,7 +32,9 @@
 "elig": "M.Com and B.Ed.; confirm in each school's notice",
 "last": "",
 "rolling": true,
-"url": "https://www.marugujarat.in/2026/09/pm-shri-kendriya-vidyalaya-ahmedabad-walk-in-interview-2026-27/"
+"url": "https://www.marugujarat.in/2026/09/pm-shri-kendriya-vidyalaya-ahmedabad-walk-in-interview-2026-27/",
+"region": "Gujarat",
+"type": "Government"
 },
 {
 "id": "r2",
@@ -39,7 +45,9 @@
 "elig": "Usually M.Com and B.Ed.; varies by school",
 "last": "",
 "rolling": true,
-"url": "https://in.indeed.com/q-pgt-commerce,-teacher-l-gandhinagar,-gujarat-jobs.html"
+"url": "https://in.indeed.com/q-pgt-commerce,-teacher-l-gandhinagar,-gujarat-jobs.html",
+"region": "Gujarat",
+"type": "Private"
 },
 {
 "id": "r3",
@@ -50,7 +58,9 @@
 "elig": "Varies by school",
 "last": "",
 "rolling": true,
-"url": "https://www.schooljob.info/find.php?id=GUJARAT"
+"url": "https://www.schooljob.info/find.php?id=GUJARAT",
+"region": "Gujarat",
+"type": "Private"
 },
 {
 "id": "g0",
@@ -61,7 +71,9 @@
 "elig": "As per AICTE/UGC norms; check the current opening",
 "last": "",
 "rolling": true,
-"url": "https://www.ganpatuniversity.ac.in/about/recruitment"
+"url": "https://www.ganpatuniversity.ac.in/about/recruitment",
+"region": "Gujarat",
+"type": "Private"
 },
 {
 "id": "g1",
@@ -72,7 +84,9 @@
 "elig": "As per AICTE/UGC norms; check the current opening",
 "last": "",
 "rolling": true,
-"url": "https://www.ganpatuniversity.ac.in/about/recruitment"
+"url": "https://www.ganpatuniversity.ac.in/about/recruitment",
+"region": "Gujarat",
+"type": "Private"
 },
 {
 "id": "g2",
@@ -83,7 +97,9 @@
 "elig": "As per AICTE/UGC norms; check the current opening",
 "last": "",
 "rolling": true,
-"url": "https://www.ganpatuniversity.ac.in/about/recruitment"
+"url": "https://www.ganpatuniversity.ac.in/about/recruitment",
+"region": "Gujarat",
+"type": "Private"
 },
 {
 "id": "r4",
@@ -94,7 +110,9 @@
 "elig": "M.Tech or Ph.D.; varies by institute",
 "last": "",
 "rolling": true,
-"url": "https://in.indeed.com/q-assistant-professor-electrical-jobs.html"
+"url": "https://in.indeed.com/q-assistant-professor-electrical-jobs.html",
+"region": "Gujarat",
+"type": "Private"
 },
 {
 "id": "gls1",
@@ -104,7 +122,9 @@
 "org": "GLS University, Ahmedabad (Commerce: Fintech; BBA: Accounts and Taxation)",
 "elig": "As per UGC and GLS norms; check specialisation",
 "last": "2026-12-31",
-"url": "https://www.facultyplus.com/teaching-staff-recruitment-2027-28-at-gls-university-ahmedabad-assistant-professor-teaching-associate/"
+"url": "https://www.facultyplus.com/teaching-staff-recruitment-2027-28-at-gls-university-ahmedabad-assistant-professor-teaching-associate/",
+"region": "Gujarat",
+"type": "Private"
 },
 {
 "id": "pu0",
@@ -115,7 +135,9 @@
 "elig": "UGC norms; confirm that M.Com is accepted",
 "last": "",
 "rolling": true,
-"url": "https://www.facultyplus.com/multidisciplinary-faculty-jobs-2026-at-parul-university-vadodara-goa-ahmedabad-and-surat/"
+"url": "https://www.facultyplus.com/multidisciplinary-faculty-jobs-2026-at-parul-university-vadodara-goa-ahmedabad-and-surat/",
+"region": "Gujarat",
+"type": "Private"
 },
 {
 "id": "pu1",
@@ -126,7 +148,9 @@
 "elig": "UGC norms; confirm that M.Com is accepted",
 "last": "",
 "rolling": true,
-"url": "https://www.facultyplus.com/multidisciplinary-faculty-jobs-2026-at-parul-university-vadodara-goa-ahmedabad-and-surat/"
+"url": "https://www.facultyplus.com/multidisciplinary-faculty-jobs-2026-at-parul-university-vadodara-goa-ahmedabad-and-surat/",
+"region": "Gujarat",
+"type": "Private"
 },
 {
 "id": "pu2",
@@ -137,6 +161,164 @@
 "elig": "UGC norms; confirm that M.Com is accepted",
 "last": "",
 "rolling": true,
-"url": "https://www.facultyplus.com/multidisciplinary-faculty-jobs-2026-at-parul-university-vadodara-goa-ahmedabad-and-surat/"
+"url": "https://www.facultyplus.com/multidisciplinary-faculty-jobs-2026-at-parul-university-vadodara-goa-ahmedabad-and-surat/",
+"region": "Gujarat",
+"type": "Private"
+},
+{
+"id": "iitdh-0",
+"post": "Assistant Professor",
+"sub": "Electrical Engineering",
+"org": "IIT Dharwad (Electrical, Electronics and Communication)",
+"type": "IIT",
+"sector": "Government",
+"region": "Outside Gujarat",
+"elig": "Ph.D. normally required; confirm in official notice",
+"last": "2026-12-31",
+"url": "https://facultyvacancy.com/job/iit-dharwad-faculty-recruitment-2026-across-multiple-departments/"
+},
+{
+"id": "iitdh-1",
+"post": "Associate Professor",
+"sub": "Electrical Engineering",
+"org": "IIT Dharwad (Electrical, Electronics and Communication)",
+"type": "IIT",
+"sector": "Government",
+"region": "Outside Gujarat",
+"elig": "Ph.D. normally required; confirm in official notice",
+"last": "2026-12-31",
+"url": "https://facultyvacancy.com/job/iit-dharwad-faculty-recruitment-2026-across-multiple-departments/"
+},
+{
+"id": "iitdh-2",
+"post": "Professor",
+"sub": "Electrical Engineering",
+"org": "IIT Dharwad (Electrical, Electronics and Communication)",
+"type": "IIT",
+"sector": "Government",
+"region": "Outside Gujarat",
+"elig": "Ph.D. normally required; confirm in official notice",
+"last": "2026-12-31",
+"url": "https://facultyvacancy.com/job/iit-dharwad-faculty-recruitment-2026-across-multiple-departments/"
+},
+{
+"id": "iitmandi-0",
+"post": "Associate Professor",
+"sub": "Electrical Engineering",
+"org": "IIT Mandi (School of Computing and Electrical Engineering)",
+"type": "IIT",
+"sector": "Government",
+"region": "Outside Gujarat",
+"elig": "Ph.D. normally required; 2 posts shared across several schools, confirm Electrical",
+"last": "2027-01-14",
+"url": "https://www.sarkariresult.app/iit-mandi-faculty-recruitment-2027-apply-online-for-2-professor-associate-professor-posts/"
+},
+{
+"id": "iitmandi-1",
+"post": "Professor",
+"sub": "Electrical Engineering",
+"org": "IIT Mandi (School of Computing and Electrical Engineering)",
+"type": "IIT",
+"sector": "Government",
+"region": "Outside Gujarat",
+"elig": "Ph.D. normally required; 2 posts shared across several schools, confirm Electrical",
+"last": "2027-01-14",
+"url": "https://www.sarkariresult.app/iit-mandi-faculty-recruitment-2027-apply-online-for-2-professor-associate-professor-posts/"
+},
+{
+"id": "nitap-0",
+"post": "Assistant Professor",
+"sub": "Electrical Engineering",
+"org": "NIT Andhra Pradesh",
+"type": "NIT",
+"sector": "Government",
+"region": "Outside Gujarat",
+"elig": "Ph.D. and first class in preceding degree; confirm Electrical vacancies",
+"last": "2027-01-10",
+"url": "https://quicksarkari.com/nit-andhra-pradesh-faculty-recruitment-2026/"
+},
+{
+"id": "nitap-1",
+"post": "Associate Professor",
+"sub": "Electrical Engineering",
+"org": "NIT Andhra Pradesh",
+"type": "NIT",
+"sector": "Government",
+"region": "Outside Gujarat",
+"elig": "Ph.D. and first class in preceding degree; confirm Electrical vacancies",
+"last": "2027-01-10",
+"url": "https://quicksarkari.com/nit-andhra-pradesh-faculty-recruitment-2026/"
+},
+{
+"id": "nitap-2",
+"post": "Professor",
+"sub": "Electrical Engineering",
+"org": "NIT Andhra Pradesh",
+"type": "NIT",
+"sector": "Government",
+"region": "Outside Gujarat",
+"elig": "Ph.D. and first class in preceding degree; confirm Electrical vacancies",
+"last": "2027-01-10",
+"url": "https://quicksarkari.com/nit-andhra-pradesh-faculty-recruitment-2026/"
+},
+{
+"id": "nitj-0",
+"post": "Assistant Professor",
+"sub": "Electrical Engineering",
+"org": "NIT Jalandhar (portal opens 22 December)",
+"type": "NIT",
+"sector": "Government",
+"region": "Outside Gujarat",
+"elig": "Confirm Electrical vacancies; sources give 21 or 22 January",
+"last": "2027-01-21",
+"url": "https://www.freejobalert.com/articles/nit-jalandhar-faculty-recruitment-2026-3092184"
+},
+{
+"id": "nitj-1",
+"post": "Associate Professor",
+"sub": "Electrical Engineering",
+"org": "NIT Jalandhar (portal opens 22 December)",
+"type": "NIT",
+"sector": "Government",
+"region": "Outside Gujarat",
+"elig": "Confirm Electrical vacancies; sources give 21 or 22 January",
+"last": "2027-01-21",
+"url": "https://www.freejobalert.com/articles/nit-jalandhar-faculty-recruitment-2026-3092184"
+},
+{
+"id": "nitj-2",
+"post": "Professor",
+"sub": "Electrical Engineering",
+"org": "NIT Jalandhar (portal opens 22 December)",
+"type": "NIT",
+"sector": "Government",
+"region": "Outside Gujarat",
+"elig": "Confirm Electrical vacancies; sources give 21 or 22 January",
+"last": "2027-01-21",
+"url": "https://www.freejobalert.com/articles/nit-jalandhar-faculty-recruitment-2026-3092184"
+},
+{
+"id": "nitm-0",
+"post": "Assistant Professor",
+"sub": "Electrical Engineering",
+"org": "NIT Meghalaya (guest/temporary faculty, apply by email)",
+"type": "NIT",
+"sector": "Government",
+"region": "Outside Gujarat",
+"elig": "Check qualification in official notice",
+"last": "2026-12-23",
+"url": "https://www.nitm.ac.in/news_details.php?p=1851"
+},
+{
+"id": "mandre-0",
+"post": "Assistant Professor",
+"sub": "Commerce",
+"org": "Mandre College of Commerce, Goa (walk-in, temporary)",
+"type": "Private",
+"sector": "Private",
+"region": "Outside Gujarat",
+"elig": "Confirm qualification and college type in notice",
+"last": "2026-12-22",
+"url": "https://www.freejobalert.com/articles/mandre-college-assistant-professor-in-commerce-recruitment-2026-3090551"
 }
 ]
