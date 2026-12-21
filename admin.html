@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="color-scheme" content="light dark"><title>Owner dashboard - Adhyapak Setu</title>
+<style>body{max-width:900px;margin:auto;padding:16px;font:15px/1.5 system-ui}td,th{border-bottom:1px solid #888;padding:6px;text-align:left}.x{overflow-x:auto}button{font:inherit;padding:6px 10px}</style></head><body>
+<h1>Owner dashboard</h1><p id="msg">Sign-in is not set up yet. Follow README.md.</p><button id="in" hidden>Sign in with Google</button>
+<section id="data" hidden><p id="sum"></p><button id="csv">Download CSV</button><h2>Registered visitors</h2><div class="x"><table><thead><tr><th>Name</th><th>Mobile</th><th>Age</th><th>Updated</th></tr></thead><tbody id="p"></tbody></table></div><h2>Visits by day</h2><table><tbody id="v"></tbody></table></section>
+<script src="config.js"></script><script type="module">
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+if(window.FIREBASE_CONFIG){
+const v='https://www.gstatic.com/firebasejs/10.12.2/firebase-';
+const [A,F,D]=await Promise.all(['app','auth','firestore'].map(x=>import(v+x+'.js')));
+const app=A.initializeApp(window.FIREBASE_CONFIG),au=F.getAuth(app),db=D.getFirestore(app);let rows=[];
+$('in').onclick=()=>au.currentUser?F.signOut(au):F.signInWithPopup(au,new F.GoogleAuthProvider()).catch(e=>$('msg').textContent=e.code);
+F.onAuthStateChanged(au,async u=>{$('in').hidden=false;$('in').textContent=u?'Sign out':'Sign in with Google';$('data').hidden=true;$('p').innerHTML=$('v').innerHTML='';rows=[];$('msg').textContent='';
+if(!u)return;
+try{const [p,s]=await Promise.all([D.getDocs(D.collection(db,'profiles')),D.getDocs(D.collection(db,'stats'))]);
+rows=p.docs.map(d=>d.data()).map(x=>[x.name,x.mobile,x.age,x.updated?.toDate().toISOString().slice(0,10)]);
+const days=s.docs.map(d=>[d.id,d.data().views]).sort().reverse(),tr=r=>'<tr>'+r.map(c=>`<td>${esc(c)}</td>`).join('')+'</tr>';
+$('p').innerHTML=rows.map(tr).join('');$('v').innerHTML=days.map(tr).join('');
+$('sum').textContent=`Total visits: ${days.reduce((a,d)=>a+d[1],0)}. Registered visitors: ${rows.length}. Average age: ${rows.length?Math.round(rows.reduce((a,r)=>a+r[2],0)/rows.length):'none yet'}.`;
+$('data').hidden=false}catch(e){$('msg').textContent='Not authorised. To make this account the owner, create a Firestore document admins/'+u.uid}});
+$('csv').onclick=()=>{const cell=c=>{let s=String(c??'');if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+[['Name','Mobile','Age','Updated'],...rows].map(r=>r.map(cell).join(',')).join('\n')],{type:'text/csv'}));a.download='visitors.csv';a.click()};
+}
+</script></body></html>

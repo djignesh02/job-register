@@ -9,7 +9,7 @@ input,select,button,textarea{font:inherit;padding:7px 9px;border:1px solid var(-
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:1px;background:var(--l);border:1px solid var(--l);margin-bottom:14px}.stats p{background:var(--p);margin:0;padding:10px}.stats b{display:block;font-size:26px}
 article{background:var(--p);border:1px solid var(--l);border-left:4px solid var(--a);padding:12px;margin:10px 0}article.x{border-left-color:var(--l)}article h3{margin:0;font-size:16px}.u{color:var(--w);font-weight:700}textarea{width:100%}dialog{background:var(--p);color:var(--t);border:1px solid var(--l);border-radius:8px;width:min(340px,92vw)}dialog input,dialog button{width:100%;margin:4px 0}
 </style></head><body>
-<header><div><div><h1>Adhyapak Setu</h1><span>Faculty and teaching jobs tracker</span></div><p class="row"><span id="who"></span><button id="auth" hidden>Sign in</button></p></div></header>
+<header><div><div><h1>Adhyapak Setu</h1><span>Faculty and teaching jobs tracker</span></div><p class="row"><span id="who"></span><button id="pb" hidden>My profile</button><button id="auth" hidden>Sign in</button></p></div></header>
 <main><p id="msg" role="status"></p><section class="stats" id="stats"></section>
 <div class="row"><input id="q" placeholder="Search institute or eligibility"><select id="fp"></select><select id="fs"></select><select id="fr"><option value="">All locations</option><option>Gujarat</option><option>Outside Gujarat</option></select><select id="fx"><option value="">All institute types</option><option>IIT</option><option>NIT</option><option>Government</option><option>Private</option></select><select id="fv"><option value="open">Open openings</option><option value="mine">My tracked</option><option value="closed">Closed</option><option value="">All</option></select></div>
 <div id="list"></div>
@@ -18,8 +18,9 @@ article{background:var(--p);border:1px solid var(--l);border-left:4px solid var(
 <h2>Pages to check yourself</h2><p class="m">These are not confirmed vacancies.</p><ul id="check"></ul>
 <details><summary>New links from the daily check</summary><ul id="new"></ul></details>
 <details><summary>All recruitment and university websites</summary><ul id="sites"></ul></details>
-<footer class="m"><p>Created by Dr. Jigneshkumar P. Desai. Confirm every opening in the official notice before applying.</p></footer></main>
+<footer class="m"><p>Created by Dr. Jigneshkumar P. Desai. Confirm every opening in the official notice before applying. <a href="privacy.html">Privacy notice</a>. <a href="admin.html">Owner dashboard</a>.</p></footer></main>
 <dialog id="dlg"><form id="lf"><h2>Sign in</h2><input type="email" id="em" placeholder="Email" autocomplete="email" required><input type="password" id="pw" placeholder="Password (6 or more characters)" autocomplete="current-password" minlength="6" required><button value="in">Sign in</button><button value="up">Create account</button><button type="button" id="gg">Continue with Google</button><button type="button" id="rs">Reset password</button><button type="button" id="cl">Close</button><p id="err" class="u" role="alert"></p></form></dialog>
+<dialog id="pd"><form id="pf"><h2>My profile (optional)</h2><input id="pn" placeholder="Name" maxlength="80" required><input id="pm" placeholder="10-digit mobile" inputmode="numeric" pattern="[0-9]{10}" required><input type="number" id="pa" placeholder="Age (18 or over)" min="18" max="100" required><p><label><input type="checkbox" id="pc" style="width:auto" required> I agree that the site owner may store and view these details, as in the <a href="privacy.html" target="_blank">privacy notice</a>.</label></p><button>Save profile</button><button type="button" id="pdel">Delete my data</button><button type="button" id="px">Close</button><p id="pe" role="alert"></p></form></dialog>
 <script src="config.js"></script>
 <script type="module">
 const P=['Assistant Professor','Associate Professor','Professor','Teacher (Std 11–12)'],S=['Electrical Engineering','Robotics','Commerce'],ST=['Not applied','Applied','Shortlisted','Interview','Selected','Not selected'],$=i=>document.getElementById(i);
@@ -58,12 +59,19 @@ const [A,F,D]=await Promise.all(['app','auth','firestore'].map(x=>import(v+x+'.j
 const app=A.initializeApp(window.FIREBASE_CONFIG),au=F.getAuth(app),db=D.getFirestore(app);let stop=null;
 const fail=e=>$('err').textContent=String(e.code||e.message).replace('auth/','').replace(/-/g,' ');
 $('auth').hidden=false;
+const today=new Date().toISOString().slice(0,10);
+try{if(localStorage.seen!==today)D.setDoc(D.doc(db,'stats',today),{views:D.increment(1)},{merge:true}).then(()=>localStorage.seen=today).catch(()=>{})}catch(e){}
+const prof=()=>D.doc(db,'profiles',user.uid);
+$('pb').onclick=async()=>{$('pf').reset();$('pe').textContent='';$('pd').showModal();try{const d=(await D.getDoc(prof())).data();if(d){$('pn').value=d.name;$('pm').value=d.mobile;$('pa').value=d.age}}catch(e){$('pe').textContent='Could not load your profile.'}};
+$('px').onclick=()=>$('pd').close();
+$('pf').onsubmit=e=>{e.preventDefault();D.setDoc(prof(),{name:$('pn').value.trim(),mobile:$('pm').value,age:Number($('pa').value),consent:$('pc').checked,updated:D.serverTimestamp()}).then(()=>$('pe').textContent='Profile saved.').catch(()=>$('pe').textContent='Could not save. Check the details.')};
+$('pdel').onclick=()=>{if(!confirm('Delete your profile and all your saved records?'))return;my={added:[],track:{}};draw();Promise.all([D.deleteDoc(prof()),D.deleteDoc(D.doc(db,'users',user.uid))]).then(()=>{$('pf').reset();$('pe').textContent='Your data was deleted.'}).catch(()=>$('pe').textContent='Could not delete. Try again.')};
 $('auth').onclick=()=>user?F.signOut(au):$('dlg').showModal();
 $('cl').onclick=()=>$('dlg').close();
 $('lf').onsubmit=e=>{e.preventDefault();const f=e.submitter.value==='up'?F.createUserWithEmailAndPassword:F.signInWithEmailAndPassword;f(au,$('em').value,$('pw').value).catch(fail)};
 $('gg').onclick=()=>F.signInWithPopup(au,new F.GoogleAuthProvider()).catch(fail);
 $('rs').onclick=()=>F.sendPasswordResetEmail(au,$('em').value).then(()=>$('err').textContent='If that account exists, a reset email has been sent.').catch(fail);
-F.onAuthStateChanged(au,u=>{stop?.();stop=null;user=u;$('lf').reset();$('err').textContent='';say('');$('auth').textContent=u?'Sign out':'Sign in';$('who').textContent=u?u.email:'Saved in this browser only';
+F.onAuthStateChanged(au,u=>{stop?.();stop=null;user=u;$('pb').hidden=!u;$('pd').close();$('pf').reset();$('lf').reset();$('err').textContent='';say('');$('auth').textContent=u?'Sign out':'Sign in';$('who').textContent=u?u.email:'Saved in this browser only';
 if(!u){ready=true;my=local();return draw()}
 $('dlg').close();ready=false;my={added:[],track:{}};draw();
 const ref=D.doc(db,'users',u.uid);cloud=d=>D.setDoc(ref,{data:JSON.stringify(d)});

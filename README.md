@@ -8,3 +8,9 @@ Faculty and teaching jobs tracker, created by Dr. Jigneshkumar P. Desai.
 5. Edit config.js: replace null with the firebaseConfig object shown for your Web app.
 
 The web config is meant to be public. The rules are what keep each person's records private, so publish them.
+
+## Owner dashboard
+1. Publish the latest firestore.rules.
+2. Open admin.html, sign in with Google and copy the document path it shows (admins/YOUR_ID).
+3. In Firestore, create that document (any field, for example owner: true). Reload admin.html.
+4. Add your contact email to privacy.html.
